@@ -43,5 +43,14 @@ resource "aws_fsx_file_cache" "fsx_file_caches" {
       weekly_maintenance_start_time = lustre_configuration.value.weekly_maintenance_start_time
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

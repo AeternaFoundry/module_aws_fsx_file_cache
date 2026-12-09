@@ -27,6 +27,10 @@ Optional:
             - storage_capacity (required)
         - per_unit_storage_throughput (required)
         - weekly_maintenance_start_time (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -58,6 +62,11 @@ EOT
       per_unit_storage_throughput   = number
       weekly_maintenance_start_time = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
